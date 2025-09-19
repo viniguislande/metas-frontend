@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Goals Management System</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anton&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div id="app">
+        <!-- Cabeçalho -->
+        <header class="header">
+            <div class="header-text">
+                <img src="logo.svg" alt="FYNNA Logo" class="logo">
+                <h1 class="h1-heading-style">Supercharge your <span class="h1-span">Productivity </span>managing your <span class="h1-span">Goals</span></h1>
+                <p>Get more done in less time with our powerful<br>goal management system.</p>
+                <div>
+                    <li class="stats-list">
+                        <ul class="stat-number">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960" width="18px" fill="rgba(10, 10, 10, 0.5)"><path d="M480-80q-83 0-156-31.5T197-197q-54-54-85.5-127T80-480q0-114 59.5-210.5T301-838q1 19 4 38.5t10 45.5q-72 44-113.5 116.5T160-480q0 134 93 227t227 93q134 0 227-93t93-227q0-85-41.5-158T644-755q7-26 10-45.5t5-37.5q102 51 161.5 147T880-480q0 83-31.5 156T763-197q-54 54-127 85.5T480-80Zm0-160q-100 0-170-70t-70-170q0-58 25.5-109t72.5-85q5 15 11 34.5t16 48.5q-22 23-33.5 51T320-480q0 66 47 113t113 47q66 0 113-47t47-113q0-32-11.5-60T595-591q8-24 14.5-44.5T621-674q47 34 73 85t26 109q0 100-70 170t-170 70Zm-40-380q-37-112-48.5-157.5T380-860q0-42 29-71t71-29q42 0 71 29t29 71q0 37-11.5 82.5T520-620h-80Zm40 220q-33 0-56.5-23.5T400-480q0-33 23.5-56.5T480-560q33 0 56.5 23.5T560-480q0 33-23.5 56.5T480-400Z"/></svg>
+                            <p id="total-metas">0</p>
+                            <p>Goals</p>
+                        </ul>
+                        <ul class="divider"><span></span></ul>
+                        <ul class="stat-number">
+                            <svg xmlns="http://www.w3.org/2000/svg" height="20px" viewBox="0 -960 960 960" width="20px" fill="rgba(10, 10, 10, 0.5)"><path d="M360-816v-72h240v72H360Zm84 432h72v-240h-72v240Zm36 288q-70 0-130.92-26.51-60.92-26.5-106.49-72.08-45.58-45.57-72.08-106.49Q144-362 144-432q0-70 26.51-130.92 26.5-60.92 72.08-106.49 45.57-45.58 106.49-72.08Q410-768 479.56-768q58.28 0 111.86 19.5T691-694l52-51 50 50-51 52q35 45 54.5 98.81T816-431.86q0 69.86-26.51 130.78-26.5 60.92-72.08 106.49-45.57 45.58-106.49 72.08Q550-96 480-96Zm0-72q110 0 187-77t77-187q0-110-77-187t-187-77q-110 0-187 77t-77 187q0 110 77 187t187 77Zm0-264Z"/></svg>
+                            <p id="metas-pendentes">0</p>
+                            <p>Pending</p>
+                        </ul>
+                        <ul class="divider"><span></span></ul>
+                        <ul class="stat-number">
+                            <svg xmlns="http://www.w3.org/2000/svg" height="20px" viewBox="0 -960 960 960" width="20px" fill="rgba(10, 10, 10, 0.5)"><path d="m429-336 238-237-51-51-187 186-85-84-51 51 136 135ZM216-144q-29.7 0-50.85-21.15Q144-186.3 144-216v-528q0-29.7 21.15-50.85Q186.3-816 216-816h528q29.7 0 50.85 21.15Q816-773.7 816-744v528q0 29.7-21.15 50.85Q773.7-144 744-144H216Zm0-72h528v-528H216v528Zm0-528v528-528Z"/></svg>
+                            <p id="metas-concluidas">0</p>
+                            <p>Done</p>
+                        </ul>
+                    </li>
+                </div>
+            </div>
+            <button id="btn-nova-meta" class="btn-primary">
+                + New Goal
+            </button>
+        </header>
+
+        <!-- Lista de metas -->
+        <section id="metas-section" class="metas-section">
+            <div id="loading" class="loading" style="display: none;">
+                Carregando metas...
+            </div>
+            <div id="metas-container" class="metas-container">
+                <!-- Metas serão inseridas aqui via JavaScript -->
+            </div>
+        </section>
+
+        <!-- Modal para criar/editar meta -->
+        <div id="modal-meta" class="modal" style="display: none;">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 id="modal-title">Nova Meta</h2>
+                    <button id="btn-fechar-modal" class="btn-close">&times;</button>
+                </div>
+                
+                <form id="form-meta" class="form-meta">
+                    <div class="form-group">
+                        <label for="titulo">Título *</label>
+                        <input type="text" id="titulo" name="titulo" required 
+                               placeholder="Ex: Aprender JavaScript">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="descricao">Descrição</label>
+                        <textarea id="descricao" name="descricao" rows="3"
+                                  placeholder="Descreva sua meta..."></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="submetas_input">Submetas (opcional)</label>
+                        <textarea id="submetas_input" name="submetas_input" rows="3"
+                                  placeholder="Digite cada submeta em uma linha:&#10;- Estudar JavaScript&#10;- Fazer exercícios práticos&#10;- Criar um projeto"></textarea>
+                        <small class="form-help">Cada linha será uma submeta. Use checkboxes para acompanhar o progresso!</small>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="categoria">Categoria</label>
+                            <select id="categoria" name="categoria">
+                                <option value="geral">Geral</option>
+                                <option value="estudos">Estudos</option>
+                                <option value="saude">Saúde</option>
+                                <option value="trabalho">Trabalho</option>
+                                <option value="programacao">Programação</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="prioridade">Prioridade</label>
+                            <select id="prioridade" name="prioridade">
+                                <option value="1">Baixa</option>
+                                <option value="2">Média</option>
+                                <option value="3">Alta</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="prazo">Prazo</label>
+                            <input type="date" id="prazo" name="prazo">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="cor_tema">Cor</label>
+                            <input type="color" id="cor_tema" name="cor_tema" value="#3498db">
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="button" id="btn-cancelar" class="btn-secondary">
+                            Cancelar
+                        </button>
+                        <button type="submit" class="btn-primary">
+                            Salvar Meta
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/api.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
